@@ -86,6 +86,14 @@ onPage((signal) => {
     if (!el || reducedMotion.matches) return;
     el.classList.add("is-pressed");
     setTimeout(() => el.classList.remove("is-pressed"), 160);
+    const key = el.dataset.keycap;
+    if (key) {
+      document.dispatchEvent(
+        new CustomEvent("wb:keycap", {
+          detail: { key, strong: key === "enter" },
+        }),
+      );
+    }
   };
 
   const loadPagefind = (): Promise<PagefindApi | null> => {

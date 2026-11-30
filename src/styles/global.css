@@ -2865,6 +2865,191 @@ html .search-panel .pagefind-ui .pagefind-ui__result-excerpt mark {
 }
 
 /* ==========================================================================
+   Tactile Hardware × Save Point Pixel FX
+   ========================================================================== */
+.tactile-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes fx-pill-slam-dark {
+  0% {
+    transform: translateX(0);
+  }
+  32% {
+    transform: translateX(3px) scaleX(1.03) scaleY(0.96);
+  }
+  68% {
+    transform: translateX(-1px) scaleX(0.99) scaleY(1.02);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fx-pill-slam-light {
+  0% {
+    transform: translateX(0);
+  }
+  32% {
+    transform: translateX(-3px) scaleX(1.03) scaleY(0.96);
+  }
+  68% {
+    transform: translateX(1px) scaleX(0.99) scaleY(1.02);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fx-thumb-smear {
+  0% {
+    scale: 1 1;
+  }
+  28% {
+    scale: 1.24 0.84;
+  }
+  64% {
+    scale: 0.92 1.07;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+
+@keyframes fx-cd-kick {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(0.965);
+  }
+  68% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fx-cd-step-next {
+  0% {
+    transform: translateX(0);
+  }
+  35% {
+    transform: translateX(4px);
+  }
+  75% {
+    transform: translateX(-1px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fx-cd-step-prev {
+  0% {
+    transform: translateX(0);
+  }
+  35% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(1px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes fx-cat-bounce {
+  0% {
+    scale: 1 1;
+  }
+  24% {
+    scale: 1.09 0.91;
+  }
+  58% {
+    scale: 0.96 1.06;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+
+.theme-pill-switch.is-fx-slam-dark,
+.nav-rocker.is-fx-slam-dark {
+  animation: fx-pill-slam-dark 0.28s var(--ease-tactile);
+}
+
+.theme-pill-switch.is-fx-slam-light,
+.nav-rocker.is-fx-slam-light {
+  animation: fx-pill-slam-light 0.28s var(--ease-tactile);
+}
+
+.theme-pill-switch.is-fx-slam-dark .theme-pill-thumb,
+.theme-pill-switch.is-fx-slam-light .theme-pill-thumb {
+  animation: fx-thumb-smear 0.28s var(--ease-tactile);
+}
+
+.keycap.is-fx-flash {
+  border-color: var(--led-mint);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 0 0 2px rgba(16, 232, 150, 0.28),
+    0 1px 0 #101319;
+}
+
+.cd-bay.is-fx-kick {
+  animation: fx-cd-kick 0.24s var(--ease-tactile);
+}
+
+.cd-bay.is-fx-step-next {
+  animation: fx-cd-step-next 0.22s var(--ease-tactile);
+}
+
+.cd-bay.is-fx-step-prev {
+  animation: fx-cd-step-prev 0.22s var(--ease-tactile);
+}
+
+.cat-pin.is-fx-bounce {
+  animation: fx-cat-bounce 0.32s var(--ease-tactile);
+}
+
+.cat-pin--static {
+  cursor: pointer;
+}
+
+.cat-pin--static:hover {
+  transform: rotate(-1deg) translateY(-2px);
+}
+
+.copy-code.is-copied {
+  background: var(--led-mint);
+  color: #0b1116;
+  border-color: var(--led-mint);
+  font-weight: 600;
+}
+
+.sheet-divider-dot {
+  transition:
+    background-color 0.24s ease,
+    box-shadow 0.24s ease,
+    transform 0.24s var(--ease-tactile);
+}
+
+.sheet-divider-dot.is-saved {
+  background: var(--led-mint);
+  box-shadow: 0 0 10px var(--led-mint-glow);
+  transform: scale(1.25);
+}
+
+/* ==========================================================================
    Accessibility & Print
    ========================================================================== */
 @media (prefers-reduced-transparency: reduce) {
@@ -2887,6 +3072,10 @@ html .search-panel .pagefind-ui .pagefind-ui__result-excerpt mark {
     scroll-behavior: auto;
   }
 
+  .tactile-fx-canvas {
+    display: none !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -2901,7 +3090,8 @@ html .search-panel .pagefind-ui .pagefind-ui__result-excerpt mark {
   .site-footer,
   .toc-column,
   .reading-progress,
-  .copy-code {
+  .copy-code,
+  .tactile-fx-canvas {
     display: none !important;
   }
 
