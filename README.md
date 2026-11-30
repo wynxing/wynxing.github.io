@@ -2,7 +2,7 @@
 
 Wynn 的个人网站：一个将搜索、主题切换、音乐播放、文章与项目做成真实可交互工作台组件，同时保持内页纯净单页阅读体验的个人主页。
 
-当前视觉方向为「Tactile Spatial Studio Workbench」（浅色冷钛灰微点阵 `#EFF2F6` / 深色曜石炭微点阵 `#0C0E13` + 纯净阅读单页 + 钴蓝与薄荷绿指示色 + 机械搜索条、实体主题翘板开关、半透明拉丝铝 Mini-CD 播放器、文件夹叠卡与磨砂亚克力项目展盒）。保留站名、像素黑猫头像和真实内容。
+当前视觉方向为「Tactile Spatial Studio Workbench」（浅色冷钛灰微点阵 `#EFF2F6` / 深色曜石炭微点阵 `#0C0E13` + 纯净阅读单页 + 钴蓝与薄荷绿指示色 + 机械搜索条、无文字精工明暗胶囊开关、半透明拉丝铝 Mini-CD 播放器、对齐的文章叠卡与磨砂亚克力项目展盒）。保留站名、像素黑猫头像和真实内容。
 
 ## 当前定位与文档入口
 
@@ -54,11 +54,12 @@ and `JetBrains Mono Variable`):
 - A milled dark-graphite mechanical search bar (`Cmd/Ctrl+K` or `/`) with
   tactile keycaps that lazy-loads Pagefind for instant dropdown results and
   carries queries into `/search/?q=...`.
-- A physical `THEME` rocker switch with a mint status LED and an `AUTO`
-  system-sync reset button, synchronized with the OS theme listener and `theme`
-  localStorage preference.
-- A tabbed `Writing` folder card stack and a frosted-acrylic `Projects` specimen
-  tray that dynamically adapt to published content.
+- A minimal, label-free tactile light/dark pill switch positioned in the top
+  row between identity and the Mini-CD player (defaults to following the OS
+  theme until manually toggled, synchronized with `theme` localStorage and
+  comment themes).
+- Aligned transparent-header `Writing` card stack and frosted-acrylic
+  `Projects` specimen tray that dynamically adapt to published content.
 - Inner pages render as crisp floating reading sheets (`.sheet-card`) over the
   dot-grid studio surface, with dark hardware-styled code blocks, cobalt-dot
   floating table of contents, reading progress bar, and responsive mobile
