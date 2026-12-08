@@ -2514,7 +2514,7 @@ a.tag:hover {
 .about-card {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 32px;
 }
 
 .about-portrait {
@@ -2533,20 +2533,228 @@ a.tag:hover {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
+}
+
+.about-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
 }
 
 .about-info h1 {
   font-size: clamp(32px, 4vw, 44px);
   font-weight: 800;
   letter-spacing: -0.04em;
+  line-height: 1.05;
   margin: 0;
+}
+
+.about-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--sheet-subtle);
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-soft);
+}
+
+.about-tagline {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-soft);
+  max-width: 58ch;
 }
 
 .about-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 20px;
+  gap: 10px 20px;
+  padding-top: 2px;
+}
+
+.about-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+.about-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-section-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.about-section-en {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+.about-mono-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.about-edu-card,
+.about-panel,
+.about-exp-item {
+  border-radius: 12px;
+  background: var(--sheet-subtle);
+  border: 1px solid var(--line);
+  padding: 18px 20px;
+}
+
+.about-edu-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 18px;
+  margin-bottom: 12px;
+}
+
+.about-edu-main h3,
+.about-panel h3,
+.about-exp-title h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.about-edu-main p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--text-soft);
+}
+
+.about-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.about-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-panel p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--text-soft);
+  flex: 1;
+}
+
+.about-lab-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.about-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+}
+
+.about-chip {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  color: var(--text-soft);
+}
+
+.about-chip--accent {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.about-exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-exp-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-exp-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.about-exp-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.about-exp-role {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.about-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--text-soft);
+}
+
+.about-bullets li::marker {
+  color: var(--accent);
+}
+
+.about-exp-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 2px;
 }
 
 /* Search */
@@ -2780,6 +2988,22 @@ html .search-panel .pagefind-ui .pagefind-ui__result-excerpt mark {
     flex-direction: column;
     align-items: flex-start;
     gap: 22px;
+  }
+
+  .about-cap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-edu-main,
+  .about-exp-top {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .about-edu-card,
+  .about-panel,
+  .about-exp-item {
+    padding: 16px;
   }
 
   .adjacent-posts {
