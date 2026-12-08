@@ -28,7 +28,7 @@ test('built showcase links to four complete projects in the requested order', ()
     assert.doesNotMatch(card, /<time/);
   }
   assert.doesNotMatch(cards[0], /github\.com/);
-  assert.match(cards[1], /已发布 v0\.1\.0 · Rust \/ Slint/);
+  assert.match(cards[1], /已发布 v0\.5\.6 · Rust \/ Slint \/ MCP/);
   assert.match(cards[1], /https:\/\/github\.com\/wynxing\/Lanwork/);
   assert.match(cards[1], /桌面应用/);
   assert.match(cards[1], /效率工具/);
@@ -47,7 +47,7 @@ test('built showcase links to four complete projects in the requested order', ()
   assert.match(lanwork, /Ctrl\+Alt\+M/);
   assert.match(lanwork, /Everything/);
   assert.match(lanwork, /Documents\\Lanwork/);
-  assert.match(lanwork, /已发布 v0\.1\.0/);
+  assert.match(lanwork, /已发布 v0\.5\.6/);
   const veil = read('dist/projects/veil/index.html');
   assert.match(veil, /你玩你的。屏幕，由你决定。/);
   assert.match(veil, /Ctrl\+Alt\+Shift\+F10/);
@@ -81,4 +81,19 @@ test('reduced-motion rules disable animation, transitions and smooth scrolling',
   assert.match(css, /scroll-behavior:\s*auto/);
   assert.match(css, /animation:\s*none\s*!important/);
   assert.match(css, /transition:\s*none\s*!important/);
+});
+
+test('about page presents sanitized profile and links to project deep-dives', () => {
+  const about = read('dist/about/index.html');
+  for (const section of ['教育背景', '技术能力', '实习与代表项目', '更多研发实践']) {
+    assert.ok(about.includes(section), `Missing section: ${section}`);
+  }
+  assert.match(about, /\/projects\/rootly\//);
+  assert.match(about, /\/projects\/lanwork\//);
+  assert.match(about, /\/projects\/neocode\//);
+  assert.match(about, /\/projects\/veil\//);
+  assert.match(about, /v0\.5\.6/);
+  for (const sensitive of ['19507656540', 'wynn0921@qq.com', '杨欣旺', '七牛', 'ai_gateway']) {
+    assert.equal(about.includes(sensitive), false, `Sensitive string leaked: ${sensitive}`);
+  }
 });
